@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 <title>OCN遠隔ラウンダー お知らせ</title>
 <style>
   :root {
@@ -218,6 +221,19 @@
   .desk { border: 2px solid var(--line) !important; background: #fff; }
   .desk .dname .ic { color: var(--red); vertical-align: -3px; margin-right: 6px; }
   @media (min-width: 720px) { .hmain h1 { font-size: 30px; } .hill { max-width: 220px; } .logo img { height: 36px; } }
+
+  /* フォント：見出しは Zen Kaku Gothic New、数字（電話番号）は Rubik、本文は Noto Sans JP */
+  :root { --f-head: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "メイリオ", sans-serif; --f-num: "Rubik", "Noto Sans JP", sans-serif; }
+  header h1, h2, h3, .pname, .btn .main, .dname, .badge, .tag, th, .st { font-family: var(--f-head); }
+  .call, .dtel, .dtel .num, .telbox a, .ph .badge { font-family: var(--f-num); }
+  .call { font-weight: 700; letter-spacing: .04em; }
+  .desk .dtel, .telbox a { font-weight: 600; letter-spacing: .03em; }
+  header h1 { letter-spacing: .02em; }
+  h2 { letter-spacing: .04em; }
+  td.c { font-family: var(--f-head); }
+  .logo img { height: 44px !important; }
+  .logo { padding: 6px 16px; }
+  @media (min-width: 720px) { .logo img { height: 58px !important; } }
 </style>
 </head>
 <body>
@@ -229,7 +245,6 @@
         <h1>OCN遠隔ラウンダー<br><em>ホットライン</em></h1>
         <p>ドコモ光・OCNの疑問に、電話とテレビ電話でお答えします</p>
       </div>
-      <img class="hill" src="header-illust.png" alt="">
     </div>
   </header>
 
