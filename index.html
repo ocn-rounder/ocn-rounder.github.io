@@ -415,15 +415,15 @@ const SHEET_URLS = {
 const CONFIG = {
   numbers: [
     { tel: "070-5071-6361", who: "宇土" },
-    { tel: "", who: "" },    // 番号② 決まり次第スプレッドシートの「設定」タブへ
-    { tel: "", who: "" }     // 番号③
+    { tel: "", who: "今枝" },  // 番号② 決まったら tel に入力
+    { tel: "", who: "小松" }   // 番号③ 決まったら tel に入力
   ],
   hours: "10:00〜18:00",
   notice: "",
   meetUrl: "https://meet.google.com/dyn-zhwr-iks",
   meetHours: ["09:00", "19:00"],
   meetNotice: ["10:00", "18:00"],
-  days: {},                 // { "2026-12-24": { s:["○","×","○"], note:"…" } }
+  days: {},                 // 手入力：×や△の日だけ書く（書かない日は○）。例 { "2026-12-24": { s:["○","×","○"], note:"…" } }
   formUrl: "",
   loaded: false
 };
