@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OCN遠隔ラウンダー お知らせ</title>
+<style>
+  :root {
+    --navy: #1d2d75;
+    --cyan: #407fed;
+    --tint: #f2f7ff;
+    --red: #c02b2b;
+    --text: #555555;
+    --muted: #777777;
+    --line: #e3e8f2;
+    --ok: #17805f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f7faff;
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "メイリオ", "Meiryo", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; }
+  header { background: var(--navy); color: #fff; padding: 28px 20px 24px; }
+  .tag {
+    display: inline-block; background: var(--cyan); border-radius: 999px;
+    padding: 3px 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  }
+  header h1 { margin: 14px 0 4px; font-size: 24px; line-height: 1.35; }
+  header p { margin: 0; font-size: 13px; opacity: .85; }
+  main { padding: 20px 16px 32px; }
+  section { margin-top: 28px; }
+  section:first-child { margin-top: 0; }
+  header h1, h2 { text-wrap: balance; }
+  h2 {
+    margin: 0 0 12px; padding-left: 10px; border-left: 5px solid var(--cyan);
+    font-size: 17px; line-height: 1.3;
+  }
+
+  /* 今日の受付状況 */
+  .status { border: 2px solid var(--navy); border-radius: 14px; padding: 18px 16px; }
+  .status .label { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .status .now { margin: 2px 0 6px; font-size: 26px; font-weight: 700; line-height: 1.3; }
+  .status.open .now { color: var(--ok); }
+  .status.closed .now { color: var(--red); }
+  .status .detail { margin: 0; font-size: 14px; }
+  .notice {
+    margin-top: 12px; background: #FFF4F6; border-left: 4px solid var(--red);
+    padding: 10px 12px; font-size: 14px; border-radius: 0 8px 8px 0;
+  }
+  .notice:empty { display: none; }
+
+  /* ボタン */
+  .btn {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    margin-top: 12px; padding: 16px; border-radius: 14px;
+    text-decoration: none; font-weight: 700;
+  }
+  .btn .icon {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; letter-spacing: .04em;
+  }
+  .btn .main { display: block; font-size: 19px; line-height: 1.3; }
+  .btn .sub { display: block; font-size: 12px; font-weight: 400; opacity: .9; }
+  .btn.tel { background: var(--navy); color: #fff; }
+  .btn.tel .icon { background: var(--red); color: #fff; }
+  .btn.meet { background: var(--tint); color: var(--navy); border: 1.5px solid var(--cyan); }
+  .btn.meet .icon { background: var(--cyan); color: #fff; }
+  .btn.form { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn.form .icon { background: var(--navy); color: #fff; }
+  .btn.disabled { opacity: .55; }
+  .hint { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+
+  /* 今日つながる番号 */
+  .nums { display: grid; gap: 10px; }
+  .numcard { border: 1.5px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+  .numcard .nh { background: var(--navy); color: #fff; padding: 6px 14px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .numcard .nb { padding: 10px 14px 12px; }
+  .numcard .tel { display: block; font-size: 25px; font-weight: 600; color: var(--navy); text-decoration: none; line-height: 1.4; }
+  .numcard .who2 { font-size: 13px; color: var(--muted); margin: 0; }
+  .st { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+  .st.ok { background: #e6f6f1; color: var(--ok); border: 1px solid var(--ok); }
+  .st.ng { background: #fdeeee; color: var(--red); border: 1px solid var(--red); }
+  .st.part { background: #fff6dc; color: #8a5a00; border: 1px solid #c58b00; }
+  .numcard.ng .tel { color: #999; pointer-events: none; text-decoration: line-through; }
+  .numcard.empty .tel { color: var(--muted); font-size: 16px; font-weight: 400; }
+  .todaylabel { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  .loadnote { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
+  .alldays { margin: 12px 0 0; padding: 10px 14px; background: var(--tint); border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  th { font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: center; padding: 6px 2px; border-bottom: 2px solid var(--cyan); }
+  td.c { text-align: center; font-weight: 600; }
+  td.c.ng { color: var(--red); } td.c.ok { color: var(--ok); } td.c.part { color: #8a5a00; }
+  .rem { font-size: 12px; color: var(--muted); font-weight: 400; display: block; }
+
+  /* お知らせ */
+  #news { list-style: none; margin: 0; padding: 0; }
+  #news li { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  #news li:first-child { border-top: 1px solid var(--line); }
+  #news .meta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  #news .new { background: var(--red); color: #fff; border-radius: 4px; padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  #news .title { margin: 2px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+  #news .body { margin: 2px 0 0; font-size: 13.5px; }
+  #news .empty { color: var(--muted); font-size: 14px; }
+
+  /* 受付予定 */
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td { padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  td.d { width: 42%; font-weight: 700; }
+  td.s { font-weight: 700; }
+  tr.off td { color: var(--muted); }
+  tr.off td.s { font-weight: 400; }
+  tr.temp td.s { color: var(--red); }
+  tr.today td { background: var(--tint); }
+  .sat { color: #1668B8; } .sun { color: var(--red); }
+
+  /* 窓口一覧 */
+  .desklist { display: grid; gap: 10px; }
+  .desk { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .desk p { margin: 0; }
+  .dname { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.45; }
+  .who { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--tint); color: var(--navy); font-size: 11px; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+  .who.staff { background: var(--navy); color: #fff; }
+  .who.ocn { background: #EEF0F3; color: var(--muted); }
+  .desk .dtel { margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.4; }
+  .dtel .num { color: var(--navy); text-decoration: none; white-space: nowrap; }
+  .duse { font-size: 13.5px; }
+  .dhours { font-size: 12.5px; color: var(--muted); }
+
+  /* お客様へのご案内に使えるリンク */
+  .cards { display: grid; gap: 24px; }
+  .cards > div { min-width: 0; }
+  h3 { margin: 0 0 2px; font-size: 15.5px; line-height: 1.4; color: var(--navy); }
+  .cards .btn { padding: 13px 16px; }
+  .cards .btn .main { font-size: 16.5px; }
+  .telbox { margin-top: 12px; background: var(--tint); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+  .telbox a { display: inline-block; font-size: 21px; font-weight: 700; color: var(--navy); text-decoration: none; line-height: 1.3; }
+  .telbox span { display: block; }
+  ol.steps { margin: 12px 0 0; padding-left: 1.4em; font-size: 13.5px; }
+  ol.steps li { margin-top: 6px; }
+
+  h2.sub-h { margin-top: 24px; }
+  ul.notes { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--text); }
+  ul.notes li { margin-top: 6px; }
+  ul.notes a { color: var(--navy); font-weight: 700; white-space: nowrap; }
+  footer {
+    background: var(--navy); color: #fff; text-align: center;
+    padding: 16px; font-size: 12px; opacity: .95;
+  }
+
+  /* タブレット・パソコン（横幅720px以上）：2列に並べる */
+  @media (min-width: 720px) {
+    .wrap { max-width: 980px; }
+    header { padding: 36px 32px 30px; }
+    header h1 { font-size: 30px; }
+    header h1 br { display: none; }
+    header p { font-size: 15px; }
+    main {
+      padding: 28px 32px 40px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px 36px; align-items: start;
+    }
+    section { margin-top: 0; min-width: 0; }
+    main > section { grid-column: 1; }
+    main > section.schedule { grid-column: 2; grid-row: 1 / span 3; }
+    main > section.links, main > section.desks, main > section:last-child { grid-column: 1 / -1; }
+    .desklist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; }
+    .dname { font-size: 15.5px; }
+    .desk .dtel { font-size: 22px; }
+    .duse { font-size: 14.5px; }
+    .dhours { font-size: 13.5px; }
+    .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+    h3 { font-size: 17px; }
+    .cards .btn .main { font-size: 18px; }
+    .telbox, ol.steps { font-size: 14.5px; }
+    .telbox a { font-size: 24px; }
+    #news .title { font-size: 16.5px; }
+    #news .body { font-size: 14.5px; }
+    .status .now { font-size: 30px; }
+    .btn .main { font-size: 21px; }
+    .btn .sub, .hint { font-size: 13.5px; }
+    table { font-size: 16px; }
+    ul.notes { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">ドコモショップ スタッフ専用</span>
+    <h1>OCN遠隔ラウンダー<br>ホットライン</h1>
+    <p>ドコモ光・OCNの疑問に、電話とテレビ電話でお答えします</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>今日つながる番号</h2>
+      <p class="todaylabel" id="todayLabel"></p>
+      <div class="nums" id="nums"></div>
+      <div class="notice" id="notice"></div>
+      <p class="loadnote" id="loadnote"></p>
+      <p class="alldays">受付は全曜日 <span id="hoursText">10:00〜18:00</span></p>
+      <a class="btn meet" id="meetBtn" target="_blank" rel="noopener">
+        <span class="icon">顔</span>
+        <span><span class="main">テレビ電話で相談する</span><span class="sub">（準備中です）</span></span>
+      </a>
+      <p class="hint">ラウンダーの都合により、急きょ電話がつながらない日が出る場合があります。出られない時は、着信を確認して折り返しお電話します。テレビ電話は 10:00〜18:00 にご利用いただけます。入室のお知らせを確認してからおつなぎするので、少しお待ちいただくことがあります。</p>
+
+      <h2 class="sub-h">ご利用にあたって</h2>
+      <ul class="notes">
+        <li>お客様の契約情報の確認はできません（必要な場合は正しい窓口をご案内します）。</li>
+        <li>他社サービスについては、お答えできる範囲が限られます。</li>
+        <li>つながらない番号の日は、別の番号にかけるか、時間をおいてお電話ください。</li>
+      </ul>
+    </section>
+
+    <section class="schedule">
+      <h2>これからの予定</h2>
+      <table id="schedule"></table>
+      <p class="hint">○＝つながります　×＝つながりません　△＝一部の時間のみ。何も書いていない日は、基本どの番号もつながります。</p>
+    </section>
+
+    <section>
+      <h2>研修のお申し込み</h2>
+      <a class="btn form" id="formBtn" target="_blank" rel="noopener">
+        <span class="icon">研修</span>
+        <span><span class="main">研修を申し込む</span><span class="sub">（準備中です）</span></span>
+      </a>
+    </section>
+
+    <section class="desks">
+      <h2>窓口一覧</h2>
+      <p class="hint" style="margin:0 2px 10px">お客様の契約情報が関わるお問い合わせは、こちらの窓口へ。「スタッフ用」はスタッフから、「お客様用」はお客様ご本人からおかけください。</p>
+      <div class="desklist">
+        <div class="desk">
+          <p class="dname">パートナーサポートデスク（＝OCNコンシェルジュ）<span class="who staff">スタッフ用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120047858">0120-047-858</a></p>
+          <p class="duse">OCNに関する問い合わせ総合窓口</p>
+          <p class="dhours">9:00〜19:00（年末年始除く）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">カスタマーズフロント<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120506506">0120-506-506</a></p>
+          <p class="duse">各種申込・手続き・契約</p>
+          <p class="dhours">10:00〜19:00（日祝・年末年始除く）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">テクニカルサポート<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120047860">0120-047-860</a></p>
+          <p class="duse">開通とことんサポート（訪問）申込、接続・メール設定</p>
+          <p class="dhours">10:00〜17:00（年末年始除く）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">1ギガWi-Fiルーター申込情報管理センター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120047807">0120-047-807</a></p>
+          <p class="duse">1Gルーターレンタルの発送状況</p>
+          <p class="dhours">10:00〜18:00（年末年始除く）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">10ギガWi-Fiルーター申込情報管理センター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120047044">0120-047-044</a></p>
+          <p class="duse">10Gルーター優待販売</p>
+          <p class="dhours">10:00〜18:00（年末年始除く）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">ルーター端末管理センター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120801585">0120-801-585</a></p>
+          <p class="duse">ルーターの初期不良・故障</p>
+          <p class="dhours">10:00〜17:00（年中無休）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">バッファロー サポートセンター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0570086086">0570-086-086</a></p>
+          <p class="duse">BUFFALO製品</p>
+          <p class="dhours">月〜土・祝 9:30〜19:00／日 9:30〜17:30</p>
+        </div>
+        <div class="desk">
+          <p class="dname">TP-Link サポートセンター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120095156">0120-095-156</a>／<a class="num" href="tel:0570066881">0570-066-881</a></p>
+          <p class="duse">TP-Link製品</p>
+          <p class="dhours">平日9:00〜18:00／土日祝10:00〜18:00</p>
+        </div>
+        <div class="desk">
+          <p class="dname">開通前Wi-Fiルーターレンタル受付センター<span class="who">お客様用</span></p>
+          <p class="dtel"><a class="num" href="tel:0120289275">0120-289-275</a></p>
+          <p class="duse">つなぎルーターの申込・問い合わせ</p>
+          <p class="dhours">10:00〜18:00（土日祝も対応）</p>
+        </div>
+        <div class="desk">
+          <p class="dname">フォローコールセンター（OCN架電専用）<span class="who ocn">OCNからかかってくる番号</span></p>
+          <p class="dtel"><span class="num">0120-079-156</span></p>
+          <p class="duse">工事日未決定のお客様へ架電し、光サービスセンターへ呼転送</p>
+          <p class="dhours">11:30〜20:00（月・火・年末年始除く）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="links">
+      <h2>お客様へのご案内に使えるリンク</h2>
+      <div class="cards">
+        <div>
+          <h3>Wi-Fiルーターのお申し込み</h3>
+          <a class="btn form" href="https://service.ocn.ne.jp/hikari/ocn-internet/router/" target="_blank" rel="noopener">
+            <span class="icon">1G</span>
+            <span><span class="main">1ギガ：ルーターレンタル</span><span class="sub">開いたページの「お申込み」から進みます</span></span>
+          </a>
+          <a class="btn form" href="https://service.ocn.ne.jp/hikari/ocn-internet/router/10g.html" target="_blank" rel="noopener">
+            <span class="icon">10G</span>
+            <span><span class="main">10ギガ：ルーター優待販売</span><span class="sub">開いたページの「お申込み」から進みます</span></span>
+          </a>
+          <ul class="notes" style="margin-top:12px">
+            <li>工事日の4日前までのお申し込みは、工事日までにお届け。3日前以降・工事後のお申し込みは、お申し込みから3〜4日後が目安です。</li>
+            <li>10ギガの優待販売は代金引換（現金のみ）です。代引手数料はドコモが負担します。</li>
+            <li>後日お客様が電話で申し込む場合：OCN総合窓口 <a href="tel:0120506506">0120-506-506</a>（ガイダンス ①→①→①→①／10:00〜19:00、日曜・祝日・年末年始は休業）。「OCN会員登録証」をお手元に。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>訪問サポート（OCN開通とことんサポート）</h3>
+          <a class="btn form" href="https://service.ocn.ne.jp/hikari/tokoton/" target="_blank" rel="noopener">
+            <span class="icon">訪問</span>
+            <span><span class="main">訪問サポートを申し込む</span><span class="sub">開いたページの「お申込みフォーム」から進みます</span></span>
+          </a>
+          <ol class="steps">
+            <li>「OCN会員登録証」が届いたら申し込めます。「光回線の工事日」と「お客さま番号」を手元に用意します。</li>
+            <li>先にルーターを手配します（レンタル・優待販売、またはお客様ご自身でご用意）。</li>
+            <li>上のボタンでページを開き、「お申込みフォーム」から申し込みます。</li>
+            <li>訪問日を予約します（回線工事日の翌日以降、かつ申込日から6日目以降）。</li>
+            <li>訪問日の前日までに、訪問スタッフから最終確認の電話があります。当日は「OCN会員登録証」をご用意ください。</li>
+          </ol>
+          <div class="telbox">
+            <span>電話で申し込む場合</span>
+            <a href="tel:0120047860">0120-047-860</a>
+            <span>ガイダンスのあと「3」→「1」</span>
+            <span>10:00〜17:00（年末年始を除く）</span>
+          </div>
+          <ul class="notes" style="margin-top:12px">
+            <li>工事日の間際だとご希望の日に沿えないことがあります。お早めのお申し込みを。</li>
+            <li>初回訪問サポートは、開通後6か月以内にご利用ください。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>OCN遠隔ラウンダー</footer>
+</div>
+
+<script>
+// ── 設定 ──────────────────────────────────────────────
+// 電話番号・今日の状況は、公開したスプレッドシートから読み込みます（読めない時は下の内容で表示）。
+// スプレッドシートの「ウェブに公開」で出た CSV のURLを、下の2つに貼ってください。
+const SHEET_URLS = {
+  settings: "",   // 「設定」タブの CSV の URL（https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&single=true&output=csv）
+  schedule: ""    // 「予定」タブの CSV の URL
+};
+const CONFIG = {
+  numbers: [
+    { tel: "070-5071-6361", who: "宇土" },
+    { tel: "", who: "" },    // 番号② 決まり次第スプレッドシートの「設定」タブへ
+    { tel: "", who: "" }     // 番号③
+  ],
+  hours: "10:00〜18:00",
+  notice: "",
+  meetUrl: "https://meet.google.com/dyn-zhwr-iks",
+  meetHours: ["09:00", "19:00"],
+  meetNotice: ["10:00", "18:00"],
+  days: {},                 // { "2026-12-24": { s:["○","×","○"], note:"…" } }
+  formUrl: "",
+  loaded: false
+};
+// ─────────────────────────────────────────────────────────────
+const W = ["日", "月", "火", "水", "木", "金", "土"];
+const $ = id => document.getElementById(id);
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const label = d => `${d.getMonth() + 1}月${d.getDate()}日（${W[d.getDay()]}）`;
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const norm = v => { v = (v || "").trim(); if (/^[×✕xX✖ｘＸ]/.test(v) || v === "不在") return "×"; if (/^[△▲]/.test(v)) return "△"; return "○"; };
+const telHref = t => "tel:" + t.replace(/[^0-9]/g, "");
+
+function stat(code) {
+  return code === "×" ? ["ng", "つながりません"] : code === "△" ? ["part", "一部の時間のみ"] : ["ok", "つながります"];
+}
+function render() {
+  const now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
+  const addDays = n => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
+  const today = CONFIG.days[key(now)] || { s: ["○", "○", "○"], note: "" };
+  $("todayLabel").textContent = `${label(now)} の状況`;
+  $("nums").innerHTML = CONFIG.numbers.map((n, i) => {
+    const mark = "①②③"[i];
+    if (!n.tel) return `<div class="numcard empty"><div class="nh"><span>番号${mark}</span></div><div class="nb"><span class="tel">準備中です</span></div></div>`;
+    const [cls, txt] = stat(today.s[i]);
+    return `<div class="numcard ${cls === "ng" ? "ng" : ""}"><div class="nh"><span>番号${mark}</span></div><div class="nb"><a class="tel" href="${telHref(n.tel)}">${esc(n.tel)}</a>${n.who ? `<p class="who2">応対：${esc(n.who)}</p>` : ""}<span class="st ${cls}">${txt}</span></div></div>`;
+  }).join("");
+  $("notice").textContent = [CONFIG.notice, today.note].filter(Boolean).join("　");
+  $("loadnote").textContent = CONFIG.loaded ? "" : "最新の状況を読み込めませんでした。つながらない場合は、別の番号にかけるか、時間をおいてお電話ください。";
+  $("hoursText").textContent = CONFIG.hours;
+
+  const [mo, mc] = CONFIG.meetHours.map(mins), meetOpen = cur >= mo && cur < mc;
+  const url = safeUrl(CONFIG.meetUrl), closedNow = url && !meetOpen, span = `${CONFIG.meetNotice[0]}〜${CONFIG.meetNotice[1]}`;
+  const a = $("meetBtn"); a.classList.toggle("disabled", !url || closedNow);
+  if (url && !closedNow) { a.href = url; a.querySelector(".sub").textContent = `Google Meet が開きます（${span}）`; }
+  else { a.removeAttribute("href"); a.querySelector(".sub").textContent = closedNow ? `ただいま時間外です（${span}）` : "（準備中です）"; }
+
+  const fu = safeUrl(CONFIG.formUrl), fb = $("formBtn");
+  fb.classList.toggle("disabled", !fu);
+  if (fu) { fb.href = fu; fb.querySelector(".sub").textContent = "15〜30分／店頭・Web　内容は店舗様のご要望に合わせます"; }
+  else { fb.removeAttribute("href"); fb.querySelector(".sub").textContent = "（準備中です）"; }
+
+  const shown = CONFIG.numbers.map((n, i) => i).filter(i => CONFIG.numbers[i].tel);
+  const head = `<tr><th></th>${shown.map(i => `<th>番号${"①②③"[i]}</th>`).join("")}</tr>`;
+  const rows = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(i), day = CONFIG.days[key(d)] || { s: ["○", "○", "○"], note: "" };
+    const wd = d.getDay() === 0 ? "sun" : (d.getDay() === 6 ? "sat" : "");
+    rows.push(`<tr class="${i === 0 ? "today" : ""}"><td class="d">${d.getMonth() + 1}/${d.getDate()}<span class="${wd}">（${W[d.getDay()]}）</span>${day.note ? `<span class="rem">${esc(day.note)}</span>` : ""}</td>${shown.map(k => { const c = day.s[k]; return `<td class="c ${stat(c)[0]}">${c}</td>`; }).join("")}</tr>`);
+  }
+  $("schedule").innerHTML = head + rows.join("");
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  row.push(cell); rows.push(row);
+  return rows;
+}
+function parseDate(v) {
+  let m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = /(\d{1,2})\D+(\d{1,2})/.exec(v);
+  if (!m) return null;
+  const now = new Date(); let y = now.getFullYear();
+  if (Number(m[1]) < now.getMonth() + 1 - 6) y += 1;   // 年をまたぐ日付（12月に「1/4」など）
+  return `${y}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+}
+async function loadCsv(url) {
+  const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error(res.status);
+  const text = await res.text();
+  if (/^\s*</.test(text)) throw new Error("not csv");
+  return parseCsv(text).slice(1);
+}
+async function loadFromSheet() {
+  if (!SHEET_URLS.settings || !SHEET_URLS.schedule) return;
+  try {
+    const [settings, sched] = await Promise.all([loadCsv(SHEET_URLS.settings), loadCsv(SHEET_URLS.schedule)]);
+    const get = k => ((settings.find(r => (r[0] || "").trim() === k) || [])[1] || "").trim();
+    CONFIG.numbers = [1, 2, 3].map(i => ({ tel: get("番号" + i), who: get("応対" + i) }));
+    CONFIG.hours = get("受付時間") || CONFIG.hours;
+    CONFIG.notice = get("一言お知らせ");
+    CONFIG.meetUrl = get("テレビ電話URL") || CONFIG.meetUrl;
+    CONFIG.formUrl = get("研修依頼URL");
+    const days = {};
+    for (const r of sched) { const d = parseDate((r[0] || "").trim()); if (d) days[d] = { s: [norm(r[1]), norm(r[2]), norm(r[3])], note: (r[4] || "").trim() }; }
+    CONFIG.days = days; CONFIG.loaded = true;
+    render();
+  } catch (e) { /* 読めない時は基本設定のまま表示を続ける */ }
+}
+render();
+loadFromSheet();
+setInterval(render, 60 * 1000);
+setInterval(loadFromSheet, 5 * 60 * 1000);
+
+</script>
+</body>
+</html>
