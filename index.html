@@ -7,38 +7,41 @@
 <title>OCN遠隔ラウンダー お知らせ</title>
 <style>
   :root {
-    --navy: #1d2d75;
-    --cyan: #407fed;
-    --tint: #f2f7ff;
-    --red: #c02b2b;
-    --text: #555555;
-    --muted: #777777;
-    --line: #e3e8f2;
-    --ok: #17805f;
+    --navy: #003894;
+    --cyan: #cc0033;      /* アクセント赤（OCN） */
+    --red: #cc0033;
+    --yellow: #feee30;
+    --orange: #ff8f25;
+    --tint: #eaf4f7;
+    --text: #232323;
+    --muted: #707070;
+    --line: #b9e3ee;
+    --ok: #003894;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #f7faff;
+    background: #eaf4f7;
     color: var(--text);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "メイリオ", "Meiryo", sans-serif;
+    font-family: "Noto Sans JP", YuGothic, "Yu Gothic Medium", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "メイリオ", Meiryo, sans-serif;
     line-height: 1.6;
   }
   .wrap { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; }
-  header { background: var(--navy); color: #fff; padding: 28px 20px 24px; }
+  header { background: var(--navy); color: #fff; padding: 26px 20px 22px; border-bottom: 6px solid var(--yellow); }
+  header h1 em { font-style: normal; color: var(--yellow); }
   .tag {
     display: inline-block; background: var(--cyan); border-radius: 999px;
     padding: 3px 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em;
   }
-  header h1 { margin: 14px 0 4px; font-size: 24px; line-height: 1.35; }
+  header h1 { margin: 14px 0 4px; font-size: 26px; line-height: 1.35; font-weight: 900; }
   header p { margin: 0; font-size: 13px; opacity: .85; }
   main { padding: 20px 16px 32px; }
   section { margin-top: 28px; }
   section:first-child { margin-top: 0; }
   header h1, h2 { text-wrap: balance; }
   h2 {
-    margin: 0 0 12px; padding-left: 10px; border-left: 5px solid var(--cyan);
-    font-size: 17px; line-height: 1.3;
+    margin: 0 0 12px; padding: 2px 0 2px 12px; border-left: 6px solid var(--red);
+    font-size: 18px; line-height: 1.3; font-weight: 900; color: var(--navy);
   }
 
   /* 今日の受付状況 */
@@ -76,26 +79,33 @@
   .hint { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); }
 
 
-  /* 今日つながる番号 */
-  .nums { display: grid; gap: 10px; }
-  .numcard { border: 1.5px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
-  .numcard .nh { background: var(--navy); color: #fff; padding: 6px 14px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
-  .numcard .nb { padding: 10px 14px 12px; }
-  .numcard .tel { display: block; font-size: 25px; font-weight: 600; color: var(--navy); text-decoration: none; line-height: 1.4; }
-  .numcard .who2 { font-size: 13px; color: var(--muted); margin: 0; }
-  .st { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 4px; font-size: 14px; font-weight: 600; }
-  .st.ok { background: #e6f6f1; color: var(--ok); border: 1px solid var(--ok); }
-  .st.ng { background: #fdeeee; color: var(--red); border: 1px solid var(--red); }
-  .st.part { background: #fff6dc; color: #8a5a00; border: 1px solid #c58b00; }
-  .numcard.ng .tel { color: #999; pointer-events: none; text-decoration: line-through; }
-  .numcard.empty .tel { color: var(--muted); font-size: 16px; font-weight: 400; }
-  .todaylabel { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  /* ラウンダー3人 */
+  .people { display: grid; gap: 12px; }
+  .person { background: #fff; border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; }
+  .person .ph { background: var(--navy); color: #fff; padding: 7px 14px; display: flex; align-items: center; gap: 10px; }
+  .person .badge { background: var(--yellow); color: var(--navy); border-radius: 999px; padding: 0 10px; font-size: 12px; font-weight: 700; }
+  .person .pname { font-size: 18px; font-weight: 900; }
+  .person .pb { padding: 12px 14px 14px; display: grid; gap: 10px; }
+  .call { display: block; text-align: center; background: var(--red); color: #fff; border-radius: 999px; font-weight: 900; font-size: 24px; line-height: 1.2; padding: 11px 8px; text-decoration: none; letter-spacing: .02em; }
+  .call.disabled { background: #b9b9b9; color: #fff; pointer-events: none; }
+  .call.empty { background: #fff; color: var(--muted); border: 2px dashed #b9b9b9; font-size: 16px; font-weight: 400; }
+  .st { display: inline-block; justify-self: start; padding: 4px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+  .st.ok { background: var(--navy); color: #fff; }
+  .st.ng { background: #fff; color: var(--red); border: 2px solid var(--red); padding: 2px 14px; }
+  .st.part { background: #fff1de; color: #8a4b00; border: 2px solid var(--orange); padding: 2px 14px; }
+  .st.off { background: #ececec; color: #555; }
+  .todaylabel { font-size: 14px; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+  .hoursline { margin: 10px 2px 0; font-size: 14px; font-weight: 700; color: var(--navy); }
   .loadnote { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
-  .alldays { margin: 12px 0 0; padding: 10px 14px; background: var(--tint); border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
-  th { font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: center; padding: 6px 2px; border-bottom: 2px solid var(--cyan); }
-  td.c { text-align: center; font-weight: 600; }
-  td.c.ng { color: var(--red); } td.c.ok { color: var(--ok); } td.c.part { color: #8a5a00; }
+  .weekbox { background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 4px 8px 8px; }
+  th { font-size: 13px; font-weight: 700; color: var(--navy); text-align: center; padding: 8px 2px; border-bottom: 3px solid var(--yellow); }
+  td.c { text-align: center; font-weight: 900; font-size: 18px; }
+  td.c.ng { color: var(--red); } td.c.ok { color: var(--navy); } td.c.part { color: #b25a00; }
   .rem { font-size: 12px; color: var(--muted); font-weight: 400; display: block; }
+  tr.today td { background: #fffbd0; }
+  .notice { margin-top: 12px; background: #fff; border-left: 6px solid var(--red); padding: 10px 12px; font-size: 14px; border-radius: 0 8px 8px 0; }
+  .notice:empty { display: none; }
+  @media (min-width: 720px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } .call { font-size: 22px; } }
 
   /* お知らせ */
   #news { list-style: none; margin: 0; padding: 0; }
@@ -159,15 +169,9 @@
     header h1 { font-size: 30px; }
     header h1 br { display: none; }
     header p { font-size: 15px; }
-    main {
-      padding: 28px 32px 40px;
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 32px 36px; align-items: start;
-    }
-    section { margin-top: 0; min-width: 0; }
-    main > section { grid-column: 1; }
-    main > section.schedule { grid-column: 2; grid-row: 1 / span 3; }
-    main > section.links, main > section.desks, main > section:last-child { grid-column: 1 / -1; }
+    main { padding: 28px 32px 40px; display: block; }
+    main > section { margin-top: 32px; }
+    main > section:first-child { margin-top: 0; }
     .desklist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; }
     .dname { font-size: 15.5px; }
     .desk .dtel { font-size: 22px; }
@@ -192,36 +196,40 @@
 <div class="wrap">
   <header>
     <span class="tag">ドコモショップ スタッフ専用</span>
-    <h1>OCN遠隔ラウンダー<br>ホットライン</h1>
+    <h1>OCN遠隔ラウンダー<br><em>ホットライン</em></h1>
     <p>ドコモ光・OCNの疑問に、電話とテレビ電話でお答えします</p>
   </header>
 
   <main>
     <section>
-      <h2>今日つながる番号</h2>
+      <h2>ラウンダー（3名）の電話</h2>
       <p class="todaylabel" id="todayLabel"></p>
-      <div class="nums" id="nums"></div>
+      <div class="people" id="people"></div>
+      <p class="hoursline" id="hoursLine"></p>
       <div class="notice" id="notice"></div>
       <p class="loadnote" id="loadnote"></p>
-      <p class="alldays">受付は全曜日 <span id="hoursText">10:00〜18:00</span></p>
+    </section>
+
+    <section class="schedule">
+      <h2>1週間の予定</h2>
+      <div class="weekbox"><table id="schedule"></table></div>
+      <p class="hint">○＝つながります　×＝つながりません　△＝一部の時間のみ。何も書いていない日は、基本つながります。急きょ、ラウンダーの都合でつながらない日が出る場合があります。</p>
+    </section>
+
+    <section>
+      <h2>テレビ電話で相談</h2>
       <a class="btn meet" id="meetBtn" target="_blank" rel="noopener">
         <span class="icon">顔</span>
         <span><span class="main">テレビ電話で相談する</span><span class="sub">（準備中です）</span></span>
       </a>
-      <p class="hint">ラウンダーの都合により、急きょ電話がつながらない日が出る場合があります。出られない時は、着信を確認して折り返しお電話します。テレビ電話は 10:00〜18:00 にご利用いただけます。入室のお知らせを確認してからおつなぎするので、少しお待ちいただくことがあります。</p>
-
+      <p class="hint">テレビ電話は 10:00〜18:00 にご利用いただけます。入室のお知らせを確認してからおつなぎするので、少しお待ちいただくことがあります。</p>
       <h2 class="sub-h">ご利用にあたって</h2>
       <ul class="notes">
+        <li>出られない時は、着信を確認して折り返しお電話します。</li>
         <li>お客様の契約情報の確認はできません（必要な場合は正しい窓口をご案内します）。</li>
         <li>他社サービスについては、お答えできる範囲が限られます。</li>
-        <li>つながらない番号の日は、別の番号にかけるか、時間をおいてお電話ください。</li>
+        <li>つながらないラウンダーの日は、ほかのラウンダーにかけるか、時間をおいてお電話ください。</li>
       </ul>
-    </section>
-
-    <section class="schedule">
-      <h2>これからの予定</h2>
-      <table id="schedule"></table>
-      <p class="hint">○＝つながります　×＝つながりません　△＝一部の時間のみ。何も書いていない日は、基本どの番号もつながります。</p>
     </section>
 
     <section>
@@ -383,41 +391,45 @@ const norm = v => { v = (v || "").trim(); if (/^[×✕xX✖ｘＸ]/.test(v) || v
 const telHref = t => "tel:" + t.replace(/[^0-9]/g, "");
 
 function stat(code) {
-  return code === "×" ? ["ng", "つながりません"] : code === "△" ? ["part", "一部の時間のみ"] : ["ok", "つながります"];
+  return code === "×" ? ["ng", "× つながりません"] : code === "△" ? ["part", "△ 一部の時間のみ"] : ["ok", "○ つながります"];
 }
 function render() {
   const now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
   const addDays = n => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
   const today = CONFIG.days[key(now)] || { s: ["○", "○", "○"], note: "" };
-  $("todayLabel").textContent = `${label(now)} の状況`;
-  $("nums").innerHTML = CONFIG.numbers.map((n, i) => {
-    const mark = "①②③"[i];
-    if (!n.tel) return `<div class="numcard empty"><div class="nh"><span>番号${mark}</span></div><div class="nb"><span class="tel">準備中です</span></div></div>`;
-    const [cls, txt] = stat(today.s[i]);
-    return `<div class="numcard ${cls === "ng" ? "ng" : ""}"><div class="nh"><span>番号${mark}</span></div><div class="nb"><a class="tel" href="${telHref(n.tel)}">${esc(n.tel)}</a>${n.who ? `<p class="who2">応対：${esc(n.who)}</p>` : ""}<span class="st ${cls}">${txt}</span></div></div>`;
+  const [ho, hc] = (CONFIG.hours.match(/\d{1,2}:\d{2}/g) || ["10:00", "18:00"]).map(mins);
+  const inHours = cur >= ho && cur < hc;
+  $("todayLabel").textContent = `${label(now)} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} 現在`;
+  $("people").innerHTML = CONFIG.numbers.map((n, i) => {
+    const mark = "①②③"[i], name = n.who || `ラウンダー${mark}`;
+    const head = `<div class="ph"><span class="badge">${mark}</span><span class="pname">${esc(name)}</span></div>`;
+    if (!n.tel) return `<div class="person">${head}<div class="pb"><span class="call empty">番号 準備中です</span></div></div>`;
+    let code = today.s[i], cls, txt;
+    if (code === "×") { cls = "ng"; txt = "× つながりません"; }
+    else if (!inHours) { cls = "off"; txt = `受付時間外（${CONFIG.hours}）`; }
+    else { [cls, txt] = stat(code); }
+    return `<div class="person">${head}<div class="pb"><a class="call ${cls === "ng" ? "disabled" : ""}" ${cls === "ng" ? "" : `href="${telHref(n.tel)}"`}>${esc(n.tel)}</a><span class="st ${cls}">${txt}</span></div></div>`;
   }).join("");
+  $("hoursLine").textContent = `受付時間　${CONFIG.hours}`;
   $("notice").textContent = [CONFIG.notice, today.note].filter(Boolean).join("　");
-  $("loadnote").textContent = CONFIG.loaded ? "" : "最新の状況を読み込めませんでした。つながらない場合は、別の番号にかけるか、時間をおいてお電話ください。";
-  $("hoursText").textContent = CONFIG.hours;
+  $("loadnote").textContent = CONFIG.loaded ? "" : "最新の状況を読み込めませんでした。つながらない場合は、別のラウンダーにかけるか、時間をおいてお電話ください。";
 
   const [mo, mc] = CONFIG.meetHours.map(mins), meetOpen = cur >= mo && cur < mc;
   const url = safeUrl(CONFIG.meetUrl), closedNow = url && !meetOpen, span = `${CONFIG.meetNotice[0]}〜${CONFIG.meetNotice[1]}`;
   const a = $("meetBtn"); a.classList.toggle("disabled", !url || closedNow);
   if (url && !closedNow) { a.href = url; a.querySelector(".sub").textContent = `Google Meet が開きます（${span}）`; }
   else { a.removeAttribute("href"); a.querySelector(".sub").textContent = closedNow ? `ただいま時間外です（${span}）` : "（準備中です）"; }
-
   const fu = safeUrl(CONFIG.formUrl), fb = $("formBtn");
   fb.classList.toggle("disabled", !fu);
   if (fu) { fb.href = fu; fb.querySelector(".sub").textContent = "15〜30分／店頭・Web　内容は店舗様のご要望に合わせます"; }
   else { fb.removeAttribute("href"); fb.querySelector(".sub").textContent = "（準備中です）"; }
 
-  const shown = CONFIG.numbers.map((n, i) => i).filter(i => CONFIG.numbers[i].tel);
-  const head = `<tr><th></th>${shown.map(i => `<th>番号${"①②③"[i]}</th>`).join("")}</tr>`;
+  const head = `<tr><th></th>${CONFIG.numbers.map((n, i) => `<th>${esc(n.who || "ラウンダー" + "①②③"[i])}</th>`).join("")}</tr>`;
   const rows = [];
   for (let i = 0; i < 7; i++) {
     const d = addDays(i), day = CONFIG.days[key(d)] || { s: ["○", "○", "○"], note: "" };
     const wd = d.getDay() === 0 ? "sun" : (d.getDay() === 6 ? "sat" : "");
-    rows.push(`<tr class="${i === 0 ? "today" : ""}"><td class="d">${d.getMonth() + 1}/${d.getDate()}<span class="${wd}">（${W[d.getDay()]}）</span>${day.note ? `<span class="rem">${esc(day.note)}</span>` : ""}</td>${shown.map(k => { const c = day.s[k]; return `<td class="c ${stat(c)[0]}">${c}</td>`; }).join("")}</tr>`);
+    rows.push(`<tr class="${i === 0 ? "today" : ""}"><td class="d">${d.getMonth() + 1}/${d.getDate()}<span class="${wd}">（${W[d.getDay()]}）</span>${day.note ? `<span class="rem">${esc(day.note)}</span>` : ""}</td>${[0, 1, 2].map(k => { const c = CONFIG.numbers[k].tel ? day.s[k] : "－"; return `<td class="c ${c === "－" ? "" : stat(c)[0]}">${c}</td>`; }).join("")}</tr>`);
   }
   $("schedule").innerHTML = head + rows.join("");
 }
