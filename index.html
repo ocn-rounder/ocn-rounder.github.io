@@ -205,6 +205,9 @@
   .hmain h1 { font-size: 23px; white-space: nowrap; }
   .hill { width: 30%; max-width: 130px; height: auto; flex: none; margin-bottom: -6px; }
   header h1 em { color: var(--yellow); }
+  .topbar { background: #fff; padding: 14px 20px; }
+  .topbar img { height: 44px; width: auto; display: block; }
+  @media (min-width: 720px) { .topbar { padding: 18px 32px; } .topbar img { height: 58px; } }
   /* アイコン */
   .ic { width: 1.25em; height: 1.25em; flex: none; }
   h2 { display: flex; align-items: center; gap: 8px; }
@@ -238,8 +241,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="topbar"><img src="ocn-logo.png" alt="OCN"></div>
   <header>
-    <div class="hbar"><span class="logo"><img src="ocn-logo.png" alt="OCN"></span><span class="tag">ドコモショップ スタッフ専用</span></div>
+    <div class="hbar"><span class="tag">ドコモショップ スタッフ専用</span></div>
     <div class="hmain">
       <div>
         <h1>OCN遠隔ラウンダー<br><em>ホットライン</em></h1>
